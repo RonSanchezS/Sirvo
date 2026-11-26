@@ -49,7 +49,7 @@ const SCREENS: Screen[] = [
     id: "menu",
     label: "Menú QR",
     bullets: [
-      "El comensal escanea el QR o toca el NFC de su mesa.",
+      "Tu cliente escanea el QR o toca el NFC de su mesa.",
       "Pide desde su celular, sin instalar nada.",
       "Una sola persona por mesa controla el pedido.",
     ],
@@ -76,10 +76,10 @@ const SCREENS: Screen[] = [
 ];
 
 const BOLIVIA: { icon: IconName; label: string }[] = [
-  { icon: "payments", label: "Precios en Bs" },
-  { icon: "qr_code_scanner", label: "Cobro en efectivo o QR Simple" },
-  { icon: "receipt_long", label: "NIT del cliente en el pedido" },
-  { icon: "restaurant", label: "Tus platos, tu menú" },
+  { icon: "qr_code_scanner", label: "Piden sin esperar al mesero" },
+  { icon: "receipt_long", label: "Su pedido llega a cocina como lo pidieron" },
+  { icon: "schedule", label: "Ven en su celular cómo va su plato" },
+  { icon: "payments", label: "Pagan como prefieren: efectivo o QR" },
 ];
 
 const GEAR: { icon: IconName; title: string; text: string }[] = [
@@ -116,12 +116,12 @@ export default function Home() {
             <div className="hero__text">
               <h1 id="hero-title">Tus clientes piden desde la mesa. La cocina lo recibe al instante.</h1>
               <p className="hero__lede">
-                Menú QR para restaurantes en Bolivia. El comensal pide desde su celular, la cocina lo ve en pantalla y el
+                Menú QR para restaurantes en Bolivia. Tu cliente pide desde su celular, la cocina lo ve en pantalla y el
                 mesero se dedica a atender y cobrar.
               </p>
               <div className="hero__actions">
                 <WhatsAppCta location="hero">Agenda una demo por WhatsApp</WhatsAppCta>
-                <DemoCta location="hero">Prueba el menú como comensal</DemoCta>
+                <DemoCta location="hero">Prueba el menú como cliente</DemoCta>
               </div>
               <p className="hero__micro">Te respondemos por WhatsApp. Sin compromiso.</p>
             </div>
@@ -190,7 +190,7 @@ export default function Home() {
               <li className="how__step">
                 <Shot
                   className="how__visual how__visual--phone"
-                  desc="Celular del comensal en la pantalla Tu pedido de la Mesa 4: 1 Pique Macho sin locoto, con alergia al maní, total Bs 45,00, y el botón Enviar pedido a cocina."
+                  desc="Celular del cliente en la pantalla Tu pedido de la Mesa 4: 1 Pique Macho sin locoto, con alergia al maní, total Bs 45,00, y el botón Enviar pedido a cocina."
                 >
                   <OrderReviewScreen />
                 </Shot>
@@ -199,7 +199,7 @@ export default function Home() {
                   <p>Desde su celular, sin instalar nada.</p>
                   <p className="how__who">
                     <Icon name="qr_code_scanner" size={20} />
-                    Comensal
+                    Cliente
                   </p>
                 </div>
               </li>
@@ -245,7 +245,7 @@ export default function Home() {
               </li>
             </ol>
             <div className="states" data-complete>
-              <p className="states__lead">El comensal ve el estado de su pedido en su celular.</p>
+              <p className="states__lead">Tu cliente ve el estado de su pedido en su celular.</p>
               <ol className="states__list">
                 {STATES.map((s, i) => (
                   <li key={s.label} style={{ "--i": i } as React.CSSProperties}>
@@ -313,13 +313,13 @@ export default function Home() {
             <h2 id="screens-title">Un sistema, cuatro pantallas</h2>
             <ScreensTabs
               screens={SCREENS}
-              initial={2}
+              initial={0}
               chevron={<Icon name="keyboard_arrow_down" size={24} className="screens__chev" />}
               icons={SCREEN_ICONS.map((n) => (
                 <Icon key={n} name={n} size={20} />
               ))}
               visuals={[
-                <Shot key="m" className="screens__shot screens__shot--pair" desc="Menú QR en el celular del comensal de la Mesa 4: buscador, aviso de 2×1 en Mocochinchi, los cuatro platos con su precio en Bs y el Pique Macho agregado; al lado, la pantalla Estado del pedido con los pasos Recibido, Preparando, Listo y Entregado, y el total de la mesa, Bs 45,00.">
+                <Shot key="m" className="screens__shot screens__shot--pair" desc="Menú QR en el celular del cliente de la Mesa 4: buscador, aviso de 2×1 en Mocochinchi, los cuatro platos con su precio en Bs y el Pique Macho agregado; al lado, la pantalla Estado del pedido con los pasos Recibido, Preparando, Listo y Entregado, y el total de la mesa, Bs 45,00.">
                   <div className="mq-pair">
                     <MenuQrScreen />
                     <OrderStatusScreen />
@@ -408,7 +408,7 @@ export default function Home() {
             <div className="final__actions">
               <WhatsAppCta location="final">Agenda una demo por WhatsApp</WhatsAppCta>
               <DemoCta location="final" variant="on-plum">
-                Prueba el menú como comensal
+                Prueba el menú como cliente
               </DemoCta>
             </div>
           </div>

@@ -11,7 +11,7 @@ const inter = Inter({ weight: ["400", "600"], subsets: ["latin"], variable: "--f
 
 const title = "Sirvo | Menú QR y pedidos a cocina para restaurantes en Bolivia";
 const description =
-  "Menú QR para restaurantes en Bolivia. El comensal pide desde su celular, la cocina lo ve en pantalla y el mesero se dedica a atender y cobrar.";
+  "Menú QR para restaurantes en Bolivia. Tu cliente pide desde su celular, la cocina lo ve en pantalla y el mesero se dedica a atender y cobrar.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

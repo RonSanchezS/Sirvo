@@ -36,7 +36,7 @@ function Phone({ className, children }: { className: string; children: React.Rea
   );
 }
 
-/* ---------- Hero: KDS + celular del comensal ---------- */
+/* ---------- Hero: KDS + celular del cliente ---------- */
 
 type HeroTicketData = { table: number; time: string; items: string[]; note?: string; ready?: boolean; fresh?: boolean };
 
@@ -185,11 +185,11 @@ const HERO_TABLES: TableRow[] = [
   { n: 9, s: "Libre" },
 ];
 
-// El orden del arreglo es el apilado inicial: el celular del comensal queda al frente, como antes.
+// El orden del arreglo es el apilado inicial: el celular del cliente queda al frente, como antes.
 export function HeroShot() {
   return (
     <HeroDeck
-      desc="Ejemplo de Sirvo en un restaurante de demostración, como un mazo de tres pantallas: la cocina en vivo recibe el pedido de la Mesa 4 en la columna Nuevos con el aviso Sin locoto resaltado; la app del mesero avisa que la Mesa 3 está lista para entregar y muestra el mapa de mesas; y el celular del comensal muestra el menú QR de la Mesa 4 con un Pique Macho sin locoto listo para enviar por Bs 45. Cada pantalla se puede traer al frente."
+      desc="Ejemplo de Sirvo en un restaurante de demostración, como un mazo de tres pantallas: la cocina en vivo recibe el pedido de la Mesa 4 en la columna Nuevos con el aviso Sin locoto resaltado; la app del mesero avisa que la Mesa 3 está lista para entregar y muestra el mapa de mesas; y el celular del cliente muestra el menú QR de la Mesa 4 con un Pique Macho sin locoto listo para enviar por Bs 45. Cada pantalla se puede traer al frente."
       cards={[
         { id: "kds", label: "Traer al frente la pantalla de cocina", art: <HeroKds /> },
         {
@@ -197,7 +197,7 @@ export function HeroShot() {
           label: "Traer al frente la app del mesero",
           art: <WaiterTablesScreen tables={HERO_TABLES} alert={{ table: 3, items: "2× Sopa de maní" }} />,
         },
-        { id: "menu", label: "Traer al frente el menú del comensal", art: <HeroPhone /> },
+        { id: "menu", label: "Traer al frente el menú del cliente", art: <HeroPhone /> },
       ]}
     />
   );
