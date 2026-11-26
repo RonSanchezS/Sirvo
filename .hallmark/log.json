@@ -1,0 +1,38 @@
+[
+ {
+  "shape": "comanda viajera (12 secciones fijadas por el brief)",
+  "theme": "custom",
+  "axes": "light/rounded-sans/warm",
+  "hero": "texto izquierda, celular delante del KDS a la derecha",
+  "nav": "barra fija, logo, cuatro anclas, botón WhatsApp",
+  "footer": "banda ciruela, logo en placa crema, contacto, ciudades",
+  "imagery": "product built in HTML (menú, KDS, mesero, admin); 2 huecos FOTO pendientes",
+  "photos": [],
+  "entry": "hero",
+  "fingerprint": "split-hero/steps/benefits-grid/tabs-band/list-photo/faq",
+  "sections": [
+   "header",
+   "hero",
+   "problema",
+   "como-funciona",
+   "beneficios",
+   "cuatro-pantallas",
+   "bolivia",
+   "equipos",
+   "precios",
+   "preguntas",
+   "cta-final",
+   "footer"
+  ],
+  "signature": "la comanda de la Mesa 4 que entra al KDS con su vapor",
+  "waived": [
+   "29",
+   "47b",
+   "78",
+   "7b"
+  ],
+  "prompt": "Landing de Sirvo (menú QR + KDS para restaurantes en Bolivia)",
+  "date": "2026-11-26",
+  "mode": "build"
+ }
+]

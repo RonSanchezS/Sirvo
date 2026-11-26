@@ -1,0 +1,100 @@
+@theme static {
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-body: clamp(1.0625rem, 0.2vw + 1rem, 1.125rem);
+  --text-label: 1rem;
+  --text-title: clamp(1.25rem, 0.5vw + 1rem, 1.5rem);
+  --text-h2: clamp(1.75rem, 1.6vw + 1.1rem, 2.375rem);
+  --text-h1: clamp(2.125rem, 2.4vw + 1.2rem, 3.25rem);
+  --text-display: clamp(2.5rem, 4vw + 1.25rem, 4.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Marca Sirvo (DESIGN.md): valores fijos */
+  --color-bg: #FDF6EB;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F6ECDF;
+  --color-ink: #4C102F;
+  --color-ink-muted: #6E5A64;
+  --color-cta: #B5461B;
+  --color-cta-hover: #9A3914;
+  --color-on-cta: #FFFFFF;
+  --color-accent: #E2832A;
+  --color-logo-orange: #CE5626;
+  --color-ok: #1E7A3C;
+  --color-ok-soft: #E2F1E6;
+  /* Estados del pedido: naranja acento oscurecido → naranja CTA → verde "listo" (el mismo del KDS y la app
+     del mesero) → Entregado en ciruela con contorno verde. Todos ≥ 4.5:1 sobre crema. */
+  --color-state-received: #A0560F;
+  --color-state-cooking: var(--color-cta);
+  --color-state-ready: var(--color-ok);
+  --color-state-done: var(--color-ink);
+  --color-alert-soft: #FCE3CF;
+  --color-plum-2: #62213F;
+  --color-on-plum: #FDF6EB;
+  --color-on-plum-muted: #E8D5DE;
+
+  /* Roles de Hallmark, alias de la marca */
+  --color-paper: #FDF6EB;
+  --color-paper-2: #F6ECDF;
+  --color-paper-3: #EFE1D1;
+  --color-ink-2: #6E5A64;
+  --color-muted: #6E5A64;
+  --color-rule: #E6D5C4;
+  --color-accent-ink: #4C102F;
+  --color-focus: #4C102F;
+  --color-error: #B3261E;
+  --color-success: #1E7A3C;
+
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+
+  --radius-card: 20px;
+  --radius-mock: 24px;
+  --radius-inner: 12px;
+  --radius-chip: 8px;
+  --radius-pill: 999px;
+  --shadow-card: none;
+  --shadow-mock: 0 24px 48px -28px #4C102F59;
+  --tracking-display: -0.01em;
+}
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --container: 1360px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --header-h: 72px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+  --rule-hair: 1px;
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; --header-h: 64px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }

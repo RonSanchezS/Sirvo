@@ -1,0 +1,38 @@
+// Enlaces y variables públicas. Todo se resuelve en build (página estática).
+
+const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || "";
+const DEMO = process.env.NEXT_PUBLIC_DEMO_URL || "";
+
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3102");
+
+const warned = globalThis as { __sirvoWarned?: boolean };
+if (!warned.__sirvoWarned) {
+  warned.__sirvoWarned = true;
+  if (!WHATSAPP) console.warn("[sirvo] Falta NEXT_PUBLIC_WHATSAPP_NUMBER: los botones de WhatsApp quedan con el placeholder.");
+  if (!DEMO) console.warn("[sirvo] Falta NEXT_PUBLIC_DEMO_URL: el botón de la demo queda con el placeholder.");
+}
+
+export const WHATSAPP_PLACEHOLDER = "[WHATSAPP POR CONFIRMAR]";
+export const DEMO_PLACEHOLDER = "[DEMO POR CONFIRMAR]";
+export const EMAIL_PLACEHOLDER = "[EMAIL POR CONFIRMAR]";
+export const hasWhatsapp = Boolean(WHATSAPP);
+export const hasDemo = Boolean(DEMO);
+
+export type CtaLocation = "hero" | "header" | "precios" | "final" | "barra-movil" | "footer";
+
+/** Enlace de WhatsApp con mensaje prellenado. Solo lleva el `ref` de ubicación, nunca datos personales. */
+export function whatsappHref(location: CtaLocation): string {
+  if (!WHATSAPP) return "#contacto";
+  const text = `Hola, quiero una demo de Sirvo para mi restaurante (ref: web-${location})`;
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+}
+
+export function demoHref(): string {
+  return DEMO || "#como-funciona";
+}
+
+export function whatsappDisplay(): string {
+  return WHATSAPP ? `+${WHATSAPP}` : WHATSAPP_PLACEHOLDER;
+}
