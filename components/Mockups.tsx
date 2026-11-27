@@ -99,7 +99,7 @@ function HeroKds() {
         <div className="hk-bar">
           <span className="hk-bar__name">
             <Icon name="soup_kitchen" size={16} />
-            Cocina · {DEMO}
+            Cocina<span className="hk-demo"> · {DEMO}</span>
           </span>
           <span className="hk-live">
             <Icon name="check_circle" size={12} />

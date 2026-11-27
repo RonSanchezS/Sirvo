@@ -15,16 +15,31 @@ import { WhatsAppCta, DemoCta } from "@/components/Cta";
 import { ClientEffects } from "@/components/ClientEffects";
 import { ScreensTabs, type Screen } from "@/components/ScreensTabs";
 import { Icon, IconSprite, type IconName } from "@/components/Icon";
-import { PhotoSlot } from "@/components/PhotoSlot";
+import { Story, type StoryItem, type StoryPhoto } from "@/components/Story";
 import { BowlCurve } from "@/components/BowlCurve";
 import { Steam } from "@/components/Steam";
 import { Logo } from "@/components/Logo";
 import { EMAIL_PLACEHOLDER, whatsappDisplay } from "@/lib/site";
 
-const PROBLEMS = [
-  { title: "Pedidos mal anotados", text: "La comanda en papel se lee mal y el plato vuelve a cocina." },
-  { title: "Mesas esperando la carta o la cuenta", text: "El cliente levanta la mano y nadie lo ve." },
-  { title: "El mesero corriendo entre la mesa y la cocina", text: "Cada pedido es un viaje de ida y vuelta." },
+// Tres momentos de una mesa que espera: se sientan, pasan los minutos, terminan y no llega la cuenta.
+const PROBLEM_PHOTOS: StoryPhoto[] = [
+  {
+    src: "/photos/espera-1-sentados.webp",
+    alt: "Una pareja sentada a la mesa con las cartas cerradas; ella apoya la cara en la mano y esperan a que alguien los atienda.",
+  },
+  {
+    src: "/photos/espera-2-minutos.webp",
+    alt: "Una mujer mira su celular y un hombre mira su reloj, con las cartas cerradas sobre la mesa.",
+  },
+  {
+    src: "/photos/espera-3-cuenta.webp",
+    alt: "Una pareja con los platos vacíos; ella saca la tarjeta de su billetera y mira alrededor esperando la cuenta.",
+  },
+];
+const PROBLEMS: StoryItem[] = [
+  { title: "Se sientan y nadie los atiende", text: "La carta ya está en la mesa. Falta quien venga a tomar el pedido.", photo: 0 },
+  { title: "Pasan los minutos", text: "Ya saben qué quieren, pero tienen que esperar para pedirlo.", photo: 1 },
+  { title: "Terminan y la cuenta no llega", text: "Los platos están vacíos y no hay a quién pedirle la cuenta.", photo: 2 },
 ];
 
 const BENEFITS: { icon: IconName; title: string; text: string }[] = [
@@ -75,11 +90,30 @@ const SCREENS: Screen[] = [
   },
 ];
 
-const BOLIVIA: { icon: IconName; label: string }[] = [
-  { icon: "qr_code_scanner", label: "Piden sin esperar al mesero" },
-  { icon: "receipt_long", label: "Su pedido llega a cocina como lo pidieron" },
-  { icon: "schedule", label: "Ven en su celular cómo va su plato" },
-  { icon: "payments", label: "Pagan como prefieren: efectivo o QR" },
+// La visita que hace volver, en cuatro fotos, una por subtítulo: bienvenida, plato que llega, pedido en el celular y pago.
+const VUELVEN_PHOTOS: StoryPhoto[] = [
+  {
+    src: "/photos/vuelven-1-bienvenida.webp",
+    alt: "Un mesero recibe con una sonrisa y la mano extendida a una pareja que llega a la puerta del restaurante.",
+  },
+  {
+    src: "/photos/vuelven-2-plato.webp",
+    alt: "El mesero apoya un plato de pescado a la parrilla frente a tres amigos que sonríen y conversan en la mesa.",
+  },
+  {
+    src: "/photos/vuelven-3-celular.webp",
+    alt: "Un hombre sostiene su celular con la pantalla Tu pedido mientras su pareja lo mira sonriendo, sentados en la mesa del restaurante.",
+  },
+  {
+    src: "/photos/vuelven-4-pago.webp",
+    alt: "Una mujer sonriente paga con tarjeta en el datáfono sobre la mesa mientras el mesero la mira y su pareja se acomoda.",
+  },
+];
+const VUELVEN: { icon: IconName; title: string; photo: number }[] = [
+  { icon: "qr_code_scanner", title: "Piden sin esperar al mesero", photo: 0 },
+  { icon: "receipt_long", title: "Su pedido llega a cocina como lo pidieron", photo: 1 },
+  { icon: "schedule", title: "Ven en su celular cómo va su plato", photo: 2 },
+  { icon: "payments", title: "Pagan como prefieren: efectivo o QR", photo: 3 },
 ];
 
 const GEAR: { icon: IconName; title: string; text: string }[] = [
@@ -131,25 +165,8 @@ export default function Home() {
 
         {/* 3. Problema */}
         <section className="section problem" aria-labelledby="problem-title">
-          <div className="container problem__grid">
-            <PhotoSlot
-              className="problem__photo"
-              file="mesero-libreta.avif"
-              label="mesero anotando un pedido a mano en su libreta, en un restaurante de Cochabamba"
-              alt="Un mesero anota un pedido a mano en su libreta junto a una mesa"
-              sizes="(min-width: 60rem) 40vw, 100vw"
-            />
-            <div className="problem__body">
-              <h2 id="problem-title">¿Recuerdas cuando pasaste por esto?</h2>
-              <ul className="problem__list">
-                {PROBLEMS.map((p) => (
-                  <li key={p.title} className="card">
-                    <h3>{p.title}</h3>
-                    <p>{p.text}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="container">
+            <Story headingId="problem-title" heading="¿Recuerdas cuando pasaste por esto?" photos={PROBLEM_PHOTOS} items={PROBLEMS} />
           </div>
         </section>
 
@@ -339,26 +356,15 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 7. Hecho para Bolivia */}
-        <section className="section bolivia" aria-labelledby="bolivia-title">
-          <div className="container bolivia__grid">
-            <div className="bolivia__body">
-              <h2 id="bolivia-title">Diseñado para que tus clientes vuelvan</h2>
-              <ul className="bolivia__list">
-                {BOLIVIA.map((b) => (
-                  <li key={b.label}>
-                    <Icon name={b.icon} size={32} />
-                    {b.label}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <PhotoSlot
-              className="bolivia__photo"
-              file="silpancho.avif"
-              label="silpancho cochabambino servido en plato, vista cenital, en un restaurante boliviano"
-              alt="Silpancho cochabambino servido en un plato"
-              sizes="(min-width: 60rem) 50vw, 100vw"
+        {/* 7. Diseñado para que tus clientes vuelvan */}
+        <section className="section vuelven" aria-labelledby="vuelven-title">
+          <div className="container">
+            <Story
+              compact
+              headingId="vuelven-title"
+              heading="Diseñado para que tus clientes vuelvan"
+              photos={VUELVEN_PHOTOS}
+              items={VUELVEN.map((v) => ({ title: v.title, photo: v.photo, icon: <Icon name={v.icon} size={32} /> }))}
             />
           </div>
         </section>
