@@ -206,7 +206,7 @@ export default function Home() {
             <ol className="how__steps">
               <li className="how__step">
                 <Shot
-                  className="how__visual how__visual--phone"
+                  className="tilt how__visual how__visual--phone"
                   desc="Celular del cliente en la pantalla Tu pedido de la Mesa 4: 1 Pique Macho sin locoto, con alergia al maní, total Bs 45,00, y el botón Enviar pedido a cocina."
                 >
                   <OrderReviewScreen />
@@ -222,7 +222,7 @@ export default function Home() {
               </li>
               <li className="how__step">
                 <Shot
-                  className="how__visual how__visual--ticket"
+                  className="tilt how__visual how__visual--ticket"
                   desc="Comanda #A-042 de la Mesa 4 en la pantalla de cocina, llegada por pedido QR: 1 Pique Macho sin locoto, con la alergia al maní resaltada y el botón Empezar preparación."
                 >
                   <div className="how__ticket">
@@ -246,7 +246,7 @@ export default function Home() {
               </li>
               <li className="how__step">
                 <Shot
-                  className="how__visual how__visual--phone"
+                  className="tilt how__visual how__visual--phone"
                   desc="App del mesero en el detalle de la Mesa 4: el Pique Macho sin locoto está listo para entregar, quedan Bs 45,00 por cobrar y se elige cobrar en efectivo o con QR Simple."
                 >
                   <WaiterTableScreen />
@@ -338,17 +338,22 @@ export default function Home() {
               visuals={[
                 <Shot key="m" className="screens__shot screens__shot--pair" desc="Menú QR en el celular del cliente de la Mesa 4: buscador, aviso de 2×1 en Mocochinchi, los cuatro platos con su precio en Bs y el Pique Macho agregado; al lado, la pantalla Estado del pedido con los pasos Recibido, Preparando, Listo y Entregado, y el total de la mesa, Bs 45,00.">
                   <div className="mq-pair">
-                    <MenuQrScreen />
-                    <OrderStatusScreen />
+                    {/* cada celular con su propio tilt */}
+                    <div className="tilt">
+                      <MenuQrScreen />
+                    </div>
+                    <div className="tilt">
+                      <OrderStatusScreen />
+                    </div>
                   </div>
                 </Shot>,
-                <Shot key="w" className="screens__shot screens__shot--phone" desc="App del mesero: aviso de cocina de que la Mesa 4 está lista para entregar, filtros de mesas y el mapa del salón con nueve mesas, cada una con su estado escrito: libre, ocupada, nuevo, listo o cuenta.">
+                <Shot key="w" className="tilt screens__shot screens__shot--phone" desc="App del mesero: aviso de cocina de que la Mesa 4 está lista para entregar, filtros de mesas y el mapa del salón con nueve mesas, cada una con su estado escrito: libre, ocupada, nuevo, listo o cuenta.">
                   <WaiterTablesScreen />
                 </Shot>,
-                <Shot key="k" className="screens__shot" desc="Pantalla de cocina con el filtro de estación en Cocina y las columnas Nuevos, En preparación y Listos para entregar: la comanda de la Mesa 4 con la alergia al maní resaltada, una comanda atrasada con un plato ya listo y otra en el mostrador con el mesero avisado.">
+                <Shot key="k" className="tilt screens__shot" desc="Pantalla de cocina con el filtro de estación en Cocina y las columnas Nuevos, En preparación y Listos para entregar: la comanda de la Mesa 4 con la alergia al maní resaltada, una comanda atrasada con un plato ya listo y otra en el mostrador con el mesero avisado.">
                   <KdsScreen />
                 </Shot>,
-                <Shot key="a" className="screens__shot" desc="Administración en escritorio, sección Menú y catálogo: los cuatro platos con su categoría y precio en Bs, la promoción 2×1 en Mocochinchi activa y el panel Editar plato del Pique Macho con su precio base de Bs 45,00, la estación Cocina y los ingredientes que el cliente puede quitar: locoto, cebolla y tomate.">
+                <Shot key="a" className="tilt screens__shot" desc="Administración en escritorio, sección Menú y catálogo: los cuatro platos con su categoría y precio en Bs, la promoción 2×1 en Mocochinchi activa y el panel Editar plato del Pique Macho con su precio base de Bs 45,00, la estación Cocina y los ingredientes que el cliente puede quitar: locoto, cebolla y tomate.">
                   <AdminScreen />
                 </Shot>,
               ]}

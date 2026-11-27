@@ -52,9 +52,9 @@ export function ClientEffects() {
       });
     }
 
-    // "Cómo funciona": con mouse, el contenido de la carta crece y se inclina hacia el cursor (en táctil lo hace el CSS con el scroll).
+    // Cartas con .tilt: con mouse, el contenido crece y se inclina hacia el cursor (en táctil lo hace el CSS con el scroll).
     const tiltCards = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches
-      ? [...document.querySelectorAll<HTMLElement>(".how__visual")]
+      ? [...document.querySelectorAll<HTMLElement>(".tilt")]
       : [];
     const onTiltMove = (e: PointerEvent) => {
       const el = e.currentTarget as HTMLElement;

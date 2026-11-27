@@ -470,19 +470,16 @@ h3 { font-size: var(--text-title); line-height: 1.2; }
 .story__stage img { object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity var(--dur-long) var(--ease-out), transform 1.6s var(--ease-out); }
 .story__stage img.is-on { opacity: 1; transform: none; }
 .story__count { position: absolute; z-index: 1; left: var(--space-md); bottom: var(--space-md); padding: 0.2em 0.8em; border-radius: var(--radius-pill); background: var(--color-bg); color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-label); font-variant-numeric: tabular-nums; }
-.story__list { position: relative; display: grid; margin: 0; padding: 0 0 12vh; list-style: none; counter-reset: momento; }
+.story__list { position: relative; display: grid; margin: 0; padding: 0 0 12vh; list-style: none; }
 /* riel de la línea de tiempo: va del centro del primer momento al centro del último (cada momento mide 60vh) */
 .story__list::before { content: ""; position: absolute; left: 0; top: 30vh; bottom: calc(12vh + 30vh); width: 2px; border-radius: 2px; background: var(--color-rule); }
 .story--compact .story__list::before { top: 25vh; bottom: calc(12vh + 25vh); }
-.story__item { position: relative; display: grid; justify-items: start; align-content: center; gap: var(--space-sm); min-height: 60vh; padding-left: var(--space-lg); counter-increment: momento; }
+.story__item { position: relative; display: grid; justify-items: start; align-content: center; gap: var(--space-sm); min-height: 60vh; padding-left: var(--space-lg); }
 .story--compact .story__item { min-height: 50vh; }
 .story__item .icon { color: var(--color-cta); }
-/* momento activo: su punto en el riel y su número pasan a naranja; los demás se atenúan (solo con JS, sin JS se lee todo) */
+/* momento activo: su punto en el riel pasa a naranja; los demás se atenúan (solo con JS, sin JS se lee todo) */
 .story__item::after { content: ""; position: absolute; left: -6px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--color-bg); box-shadow: inset 0 0 0 2px var(--color-rule); transition: background-color var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
 .story__item.is-active::after { background: var(--color-cta); box-shadow: 0 0 0 6px var(--color-alert-soft); }
-.story__item::before { content: counter(momento, decimal-leading-zero); font-family: var(--font-display); font-size: var(--text-label); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; transition: color var(--dur-long) var(--ease-out); }
-.story__item.is-active::before { color: var(--color-cta); }
-.story--compact .story__item::before { display: none; }
 .story__item :is(h3, p, .icon) { transition: opacity var(--dur-long) var(--ease-out); }
 html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 0.4; }
 .story__item h3 { font-size: var(--text-h2); line-height: 1.12; }
@@ -511,14 +508,14 @@ html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 0.4; }
   .story__stage { display: none; }
   .story__list { padding-bottom: 0; }
   .story__item, .story--compact .story__item { min-height: 0; padding: 0 0 var(--space-xl); }
-  .story__list::before, .story__item::before, .story__item::after { display: none; }
+  .story__list::before, .story__item::after { display: none; }
   html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 1; }
   .story__inline { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; margin-bottom: var(--space-sm); overflow: hidden; border-radius: var(--radius-card); box-shadow: var(--shadow-mock); }
   .story__inline img { object-fit: cover; }
 }
 @media (prefers-reduced-motion: reduce) {
   .story__stage img { transform: none; }
-  .story__stage img, .story__item::before, .story__item::after, .story__item :is(h3, p, .icon) { transition: none; }
+  .story__stage img, .story__item::after, .story__item :is(h3, p, .icon) { transition: none; }
 }
 @media (max-width: 60rem) { .hook__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
 
@@ -529,13 +526,13 @@ html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 0.4; }
 .how__visual .shot__art { width: min(100%, 240px); }
 .how__visual .mk-phone .mk-screen { aspect-ratio: auto; }
 .how__visual--ticket .shot__art { width: min(100%, 340px); }
-/* Tilt 3D del contenido: escritorio sigue al mouse (variables desde ClientEffects); táctil se inclina con el scroll */
-.how__visual { perspective: 900px; }
-.how__visual .shot__art { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1)); transition: transform 280ms var(--ease-out); }
-.how__visual.is-tilting .shot__art { transition-duration: 80ms; }
+/* Tilt 3D: el hijo de cada .tilt (el arte del Shot, o cada celular del Menú QR por separado); escritorio sigue al mouse (variables desde ClientEffects); táctil se inclina con el scroll */
+.tilt { perspective: 900px; }
+.tilt > :first-child { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1)); transition: transform 280ms var(--ease-out); }
+.tilt.is-tilting > :first-child { transition-duration: 80ms; }
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .how__visual .shot__art { animation: how-tilt linear both; animation-timeline: view(); }
+    .tilt > :first-child { animation: how-tilt linear both; animation-timeline: view(); }
   }
 }
 @keyframes how-tilt {
@@ -543,7 +540,7 @@ html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 0.4; }
   50% { transform: rotateX(0deg) scale(1.08); }
   to { transform: rotateX(-16deg) scale(0.96); }
 }
-@media (prefers-reduced-motion: reduce) { .how__visual .shot__art { transform: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tilt > :first-child { transform: none; transition: none; } }
 .how__ticket { container-type: inline-size; padding: var(--space-md); border-radius: var(--radius-inner); background: var(--color-paper-3); display: grid; gap: var(--space-sm); font-size: 1.0625rem; line-height: 1.35; }
 .how__text { display: grid; gap: var(--space-xs); align-content: start; }
 .how__text h3 { display: flex; align-items: baseline; gap: var(--space-sm); }
