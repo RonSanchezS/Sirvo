@@ -20,7 +20,7 @@ export const EMAIL_PLACEHOLDER = "[EMAIL POR CONFIRMAR]";
 export const hasWhatsapp = Boolean(WHATSAPP);
 export const hasDemo = Boolean(DEMO);
 
-export type CtaLocation = "hero" | "header" | "precios" | "final" | "barra-movil" | "footer";
+export type CtaLocation = "hero" | "header" | "precios" | "final" | "barra-movil" | "footer" | "equipos";
 
 /** Enlace de WhatsApp con mensaje prellenado. Solo lleva el `ref` de ubicación, nunca datos personales. */
 export function whatsappHref(location: CtaLocation): string {

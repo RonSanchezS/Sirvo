@@ -457,7 +457,7 @@ h3 { font-size: var(--text-title); line-height: 1.2; }
 .section { padding-block: var(--section-gap-s); }
 .section > .container > h2 { margin-bottom: var(--space-xl); }
 .card { padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-surface-2); }
-.card p, .benefits__list p, .gear__list p, .how__text p:not(.how__who) { color: var(--color-ink-muted); }
+.card p, .benefits__list p, .how__text p:not(.how__who) { color: var(--color-ink-muted); }
 
 /* Fotos reales pendientes: placeholder crema con etiqueta FOTO: */
 
@@ -596,13 +596,18 @@ html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 0.4; }
 }
 
 /* Beneficios */
-.benefits__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.benefits__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3xl); }
+.benefits__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
+.benefits__intro h2 { font-size: var(--text-h1); line-height: 1.08; }
+.benefits__intro h2::after { content: ""; display: block; width: 56px; height: 5px; margin-top: var(--space-md); border-radius: var(--radius-pill); background: var(--color-cta); }
+.benefits__lede { margin-top: var(--space-md); color: var(--color-ink-muted); font-size: var(--text-title); }
+.benefits__photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); box-shadow: var(--shadow-mock); }
 .benefits__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
-/* subgrid: the body copy of every benefit in a row starts on the same line, whatever its title wraps to */
-.benefits__list li { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--space-xs); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
-.benefits__head { display: flex; align-items: start; gap: var(--space-xs); }
-.benefits__head .icon { flex: none; margin-top: var(--space-2xs); color: var(--color-cta); }
-.benefits__list h3 { font-size: var(--text-lg); }
+/* subgrid rows: the body copy of every benefit in a row starts on the same line, whatever its title wraps to; the icon column indents the copy under the title */
+.benefits__list li { display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-xs) var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.benefits__list .icon { margin-top: 1px; color: var(--color-cta); }
+.benefits__list p { grid-column: 2; }
+.benefits__list h3 { font-size: var(--text-title); }
 .promo { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: var(--space-xl); align-items: center; padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-surface-2); }
 .promo h3 { font-size: var(--text-h2); line-height: 1.12; }
 .promo__text { display: grid; gap: var(--space-xs); }
@@ -643,11 +648,40 @@ html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 0.4; }
 
 /* Hecho para Bolivia */
 
-/* Equipos */
-.gear__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-.gear__list li { display: grid; gap: var(--space-xs); align-content: start; padding-inline: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
-.gear__list li:first-child { padding-left: 0; border-left: 0; }
-.gear__list h3 { display: flex; align-items: center; gap: var(--space-sm); }
+/* Equipos: "La comanda de tu local", los requisitos como un pedido de cocina ya completo */
+.gear__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: var(--space-2xl); }
+.gear__intro { display: grid; justify-items: start; gap: var(--space-md); }
+.gear__lede { color: var(--color-ink-muted); font-size: var(--text-lg); }
+.gear__photo { position: relative; width: 100%; margin: var(--space-sm) 0 var(--space-xl); }
+.gear__photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); box-shadow: var(--shadow-mock); }
+/* sticker de mesa: círculo crema con borde punteado, girado y montado sobre la esquina de la foto */
+.gear-sticker { position: absolute; right: -16px; bottom: -36px; display: grid; justify-items: center; align-content: center; gap: 2px; width: 132px; height: 132px; border-radius: 50%; background: var(--color-bg); color: var(--color-ink); box-shadow: var(--shadow-mock), 0 2px 6px #480E3226; outline: 2px dashed var(--color-rule); outline-offset: -9px; transform: rotate(-10deg); transition: transform var(--dur-long) var(--ease-out); }
+.gear__photo:hover .gear-sticker { transform: rotate(-3deg) scale(1.06); }
+.gear-sticker strong { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; line-height: 1.1; }
+.gear-sticker__icons { display: flex; gap: var(--space-2xs); color: var(--color-cta); }
+@media (prefers-reduced-motion: reduce) { .gear-sticker { transition: none; } .gear__photo:hover .gear-sticker { transform: rotate(-10deg); } }
+.gear-ticket { padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-mock), inset 0 0 0 var(--rule-hair) var(--color-rule); }
+.gear-ticket__head, .gear-ticket__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+.gear-ticket__head strong, .gear-ticket__foot strong { font-family: var(--font-display); font-size: var(--text-title); font-weight: 600; line-height: 1.2; }
+.gear-ticket__pill { padding: 0.25em 0.8em; border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-on-plum); font-size: var(--text-label); font-weight: 600; white-space: nowrap; }
+/* las dos líneas perforadas del ticket */
+.gear-ticket__list { display: grid; gap: var(--space-md); margin: var(--space-md) 0; padding: var(--space-lg) 0; border-block: 2px dashed var(--color-rule); list-style: none; }
+.gear-ticket__line { --i: 0; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-xs) var(--space-sm); }
+.gear-ticket__line h3 { font-size: var(--text-lg); }
+.gear-ticket__line p { color: var(--color-ink-muted); }
+.gear-ticket__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-inner); background: var(--color-surface-2); color: var(--color-ink); }
+.gear__badge { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: 0.2em 0.7em; border-radius: var(--radius-pill); background: var(--color-ok-soft); color: var(--color-ok); font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+.gear-ticket__steam { width: 40px; height: 34px; }
+/* check: lleno por defecto (sin JS o con movimiento reducido); vacío al armarse; se llena en cascada al verse */
+.gear-ticket__check { position: relative; width: 28px; height: 28px; border-radius: var(--radius-pill); background: var(--color-ok); box-shadow: inset 0 0 0 2px var(--color-ok); }
+.gear-ticket__check::after { content: ""; position: absolute; left: 10px; top: 6px; width: 7px; height: 13px; border: solid var(--color-on-cta); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.gear-ticket__list.is-armed:not(.is-playing) .gear-ticket__check { background: transparent; box-shadow: inset 0 0 0 2px var(--color-rule); }
+.gear-ticket__list.is-armed:not(.is-playing) .gear-ticket__check::after { transform: rotate(45deg) scale(0); }
+.gear-ticket__list.is-playing .gear-ticket__check,
+.gear-ticket__list.is-playing .gear-ticket__check::after { transition: background-color var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i) * 250ms); }
+.gear-ticket__line:nth-child(2) { --i: 1; }
+.gear-ticket__line:nth-child(3) { --i: 2; }
+.gear-ticket__line:nth-child(4) { --i: 3; }
 
 /* Precios */
 .fill { padding: 0 0.25em; border: 1px dashed var(--color-muted); border-radius: var(--radius-chip); color: var(--color-ink-muted); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -687,13 +721,13 @@ html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 0.4; }
 /* ---------- Responsive ---------- */
 
 @media (max-width: 60rem) {
-  .benefits__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .benefits__grid { gap: var(--space-2xl); }
+  .benefits__top { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .benefits__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .screens__panel { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .how__steps { grid-template-columns: minmax(0, 1fr); }
   .how__step:not(:last-child) .how__text { margin-bottom: var(--space-xl); }
-  .gear__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) 0; }
-  .gear__list li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .gear__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .promo { grid-template-columns: minmax(0, 1fr); padding: var(--space-lg); }
   .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer__grid > :first-child { grid-column: 1 / -1; justify-self: start; }
@@ -713,9 +747,11 @@ html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 0.4; }
   .mq-pair > :last-child { display: none; }
 }
 @media (max-width: 40rem) {
-  .gear__list { grid-template-columns: minmax(0, 1fr); }
-  .gear__list li { padding-left: 0; border-left: 0; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
-  .gear__list li:first-child { padding-top: 0; border-top: 0; }
+  .gear-ticket { padding: var(--space-md); }
+  .gear-sticker { right: 8px; bottom: -28px; width: 108px; height: 108px; }
+  .gear-sticker strong { font-size: 0.8rem; }
+  .gear-ticket__line { grid-template-columns: auto auto minmax(0, 1fr); }
+  .gear-ticket__line .gear__badge { grid-column: 3; justify-self: start; }
   .benefits__list { grid-template-columns: minmax(0, 1fr); }
   .btn { padding-inline: var(--space-md); font-size: 0.9375rem; }
   .final__actions { display: grid; width: 100%; }

@@ -18,7 +18,8 @@ import { Icon, IconSprite, type IconName } from "@/components/Icon";
 import { Story, type StoryItem, type StoryPhoto } from "@/components/Story";
 import { BowlCurve } from "@/components/BowlCurve";
 import { Steam } from "@/components/Steam";
-import { Logo } from "@/components/Logo";
+import Image from "next/image";
+import { Logo, LogoMark } from "@/components/Logo";
 import { EMAIL_PLACEHOLDER, whatsappDisplay } from "@/lib/site";
 
 // Tres momentos de una mesa que espera: se sientan, pasan los minutos, terminan y no llega la cuenta.
@@ -43,10 +44,10 @@ const PROBLEMS: StoryItem[] = [
 ];
 
 const BENEFITS: { icon: IconName; title: string; text: string }[] = [
-  { icon: "sync", title: "Las mesas rotan más rápido", text: "El cliente pide apenas se sienta, sin esperar la carta." },
-  { icon: "soup_kitchen", title: "El pedido llega a cocina tal como lo pidió el cliente", text: "Sin locoto es sin locoto. Nadie lo pasa a mano." },
-  { icon: "room_service", title: "Tus meseros se dedican a atender", text: "Llevan platos y cobran, en vez de anotar." },
-  { icon: "desktop_windows", title: "Ves todo en tiempo real", text: "Qué mesa pidió, qué está en cocina y qué falta cobrar." },
+  { icon: "sync", title: "Directo a cocina", text: "Cada pedido llega con su número de mesa." },
+  { icon: "edit_note", title: "Sin locoto es sin locoto", text: "Las notas aparecen junto a cada plato." },
+  { icon: "receipt_long", title: "Cada pedido a la vista", text: "Mira qué está pendiente y qué está en preparación." },
+  { icon: "room_service", title: "Listo para recoger", text: "El mesero recibe un aviso cuando el pedido está listo." },
 ];
 
 // El color de cada estado sale de su posición en el CSS (.states__list li:nth-child)
@@ -137,11 +138,12 @@ const VUELVEN: { icon: IconName; title: string; text: string; photo: number }[] 
   },
 ];
 
-const GEAR: { icon: IconName; title: string; text: string }[] = [
+// badge: sello verde opcional junto al equipo
+const GEAR: { icon: IconName; title: string; text: string; badge?: string }[] = [
   { icon: "tv", title: "Una pantalla para cocina", text: "TV, tablet o PC." },
-  { icon: "mobile", title: "Los celulares de tus meseros", text: "Los que ya usan todos los días." },
-  { icon: "nfc", title: "Stickers QR/NFC en las mesas", text: "Uno por mesa." },
-  { icon: "wifi", title: "Internet", text: "La conexión de tu local." },
+  { icon: "mobile", title: "Los celulares de tus meseros", text: "Los que ya usan todos los días.", badge: "Ya lo tienes" },
+  { icon: "nfc", title: "Stickers QR/NFC en las mesas", text: "Uno por mesa.", badge: "Nosotros te los damos" },
+  { icon: "wifi", title: "Internet", text: "La conexión de tu local.", badge: "Ya lo tienes" },
 ];
 
 const FAQ = [
@@ -304,14 +306,26 @@ export default function Home() {
         {/* 5. Beneficios */}
         <section className="section benefits" aria-labelledby="benefits-title">
           <div className="container benefits__grid">
-            <h2 id="benefits-title">Más mesas atendidas, menos errores.</h2>
+            <div className="benefits__top">
+              <div className="benefits__intro">
+                <h2 id="benefits-title">Pedidos en orden, incluso con el salón lleno.</h2>
+                <p className="benefits__lede">Tu cocina ve qué preparar, qué sigue y qué está listo para salir.</p>
+              </div>
+              <div className="tilt benefits__photo">
+                <Image
+                  src="/photos/beneficios-cocina.webp"
+                  alt="Una cocinera termina un plato mientras, en la pared, la pantalla de Sirvo muestra los pedidos de cada mesa con su estado: en preparación o pendiente."
+                  width={823}
+                  height={364}
+                  sizes="(min-width: 60rem) 55vw, 100vw"
+                />
+              </div>
+            </div>
             <ul className="benefits__list">
               {BENEFITS.map((b) => (
                 <li key={b.title}>
-                  <div className="benefits__head">
-                    <Icon name={b.icon} size={24} />
-                    <h3>{b.title}</h3>
-                  </div>
+                  <Icon name={b.icon} size={28} />
+                  <h3>{b.title}</h3>
                   <p>{b.text}</p>
                 </li>
               ))}
@@ -397,19 +411,62 @@ export default function Home() {
 
         {/* 8. Equipos */}
         <section id="equipos" className="section gear" aria-labelledby="gear-title">
-          <div className="container">
-            <h2 id="gear-title">Sin comprar equipos especiales.</h2>
-            <ul className="gear__list">
-              {GEAR.map((g) => (
-                <li key={g.title}>
-                  <h3>
-                    <Icon name={g.icon} size={28} />
-                    {g.title}
-                  </h3>
-                  <p>{g.text}</p>
-                </li>
-              ))}
-            </ul>
+          <div className="container gear__grid">
+            <div className="gear__intro">
+              <h2 id="gear-title">Sin comprar equipos especiales.</h2>
+              <p className="gear__lede">Sirvo funciona con equipos comunes.</p>
+              <figure className="gear__photo">
+                <Image
+                  src="/photos/equipos-cocina.webp"
+                  alt="Un cocinero sirve un plato mientras, en la pared de la cocina, una TV muestra la pantalla de Sirvo con las comandas nuevas, en preparación y listas para entregar."
+                  width={1672}
+                  height={941}
+                  sizes="(min-width: 60rem) 40vw, 100vw"
+                />
+                {/* el sticker que reciben las mesas, "pegado" sobre la foto */}
+                <div className="gear-sticker" aria-hidden="true">
+                  <LogoMark size={40} />
+                  <strong>Escanea y pide</strong>
+                  <span className="gear-sticker__icons">
+                    <Icon name="qr_code_scanner" size={18} />
+                    <Icon name="nfc" size={18} />
+                  </span>
+                </div>
+              </figure>
+              <WhatsAppCta location="equipos">Agenda una demo por WhatsApp</WhatsAppCta>
+              <p className="hero__micro">Te respondemos por WhatsApp. Sin compromiso.</p>
+            </div>
+            {/* La comanda de tu local: los 4 requisitos como un pedido ya completo */}
+            <div className="gear-ticket">
+              <div className="gear-ticket__head">
+                <strong>Pedido: equipos</strong>
+                <span className="gear-ticket__pill">Tu local</span>
+              </div>
+              <ol className="gear-ticket__list" data-complete>
+                {GEAR.map((g) => (
+                  <li key={g.title} className="gear-ticket__line">
+                    <span className="gear-ticket__check" aria-hidden="true" />
+                    <span className="gear-ticket__icon">
+                      <Icon name={g.icon} size={24} />
+                    </span>
+                    <div>
+                      <h3>{g.title}</h3>
+                      <p>{g.text}</p>
+                    </div>
+                    {g.badge && (
+                      <span className="gear__badge">
+                        <Icon name="check_circle" size={16} />
+                        {g.badge}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              <div className="gear-ticket__foot">
+                <strong>Listo para empezar</strong>
+                <Steam className="gear-ticket__steam" />
+              </div>
+            </div>
           </div>
         </section>
 

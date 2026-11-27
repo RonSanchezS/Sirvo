@@ -72,6 +72,20 @@ const LAYOUTS = {
   },
 };
 
+// Solo la variante (plato con vapor), p. ej. para el sticker de mesa.
+export function LogoMark({ size = 40 }: { size?: number }) {
+  return (
+    <svg viewBox="5 6 54 54" width={size} height={size} aria-hidden="true" focusable="false">
+      <g fill={ORANGE}>
+        {ICON_STEAM.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
+      <path fill={PLUM} d={ICON_BOWL} />
+    </svg>
+  );
+}
+
 export function Logo({ layout = "row", plate = false, width = 128 }: { layout?: keyof typeof LAYOUTS; plate?: boolean; width?: number }) {
   const { viewBox, ratio, body } = LAYOUTS[layout];
   const svg = (
