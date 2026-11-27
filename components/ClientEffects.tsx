@@ -52,7 +52,35 @@ export function ClientEffects() {
       });
     }
 
+    // "Cómo funciona": con mouse, el contenido de la carta crece y se inclina hacia el cursor (en táctil lo hace el CSS con el scroll).
+    const tiltCards = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches
+      ? [...document.querySelectorAll<HTMLElement>(".how__visual")]
+      : [];
+    const onTiltMove = (e: PointerEvent) => {
+      const el = e.currentTarget as HTMLElement;
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.classList.add("is-tilting");
+      el.style.setProperty("--ry", `${(x * 14).toFixed(2)}deg`);
+      el.style.setProperty("--rx", `${(-y * 12).toFixed(2)}deg`);
+      el.style.setProperty("--s", "1.12");
+    };
+    const onTiltLeave = (e: PointerEvent) => {
+      const el = e.currentTarget as HTMLElement;
+      el.classList.remove("is-tilting");
+      ["--rx", "--ry", "--s"].forEach((p) => el.style.removeProperty(p));
+    };
+    tiltCards.forEach((el) => {
+      el.addEventListener("pointermove", onTiltMove);
+      el.addEventListener("pointerleave", onTiltLeave);
+    });
+
     return () => {
+      tiltCards.forEach((el) => {
+        el.removeEventListener("pointermove", onTiltMove);
+        el.removeEventListener("pointerleave", onTiltLeave);
+      });
       document.removeEventListener("click", onClick);
       document.removeEventListener("click", onIntroClick);
       document.removeEventListener("keydown", onEsc);

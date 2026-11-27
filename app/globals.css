@@ -493,6 +493,21 @@ h3 { font-size: var(--text-title); line-height: 1.2; }
 .how__visual .shot__art { width: min(100%, 240px); }
 .how__visual .mk-phone .mk-screen { aspect-ratio: auto; }
 .how__visual--ticket .shot__art { width: min(100%, 340px); }
+/* Tilt 3D del contenido: escritorio sigue al mouse (variables desde ClientEffects); táctil se inclina con el scroll */
+.how__visual { perspective: 900px; }
+.how__visual .shot__art { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1)); transition: transform 280ms var(--ease-out); }
+.how__visual.is-tilting .shot__art { transition-duration: 80ms; }
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .how__visual .shot__art { animation: how-tilt linear both; animation-timeline: view(); }
+  }
+}
+@keyframes how-tilt {
+  from { transform: rotateX(16deg) scale(0.96); }
+  50% { transform: rotateX(0deg) scale(1.08); }
+  to { transform: rotateX(-16deg) scale(0.96); }
+}
+@media (prefers-reduced-motion: reduce) { .how__visual .shot__art { transform: none; transition: none; } }
 .how__ticket { container-type: inline-size; padding: var(--space-md); border-radius: var(--radius-inner); background: var(--color-paper-3); display: grid; gap: var(--space-sm); font-size: 1.0625rem; line-height: 1.35; }
 .how__text { display: grid; gap: var(--space-xs); align-content: start; }
 .how__text h3 { display: flex; align-items: baseline; gap: var(--space-sm); }
