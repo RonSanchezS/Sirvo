@@ -16,11 +16,11 @@ El sistema bloqueado. Toda corrida de Hallmark lo lee primero y las páginas lo 
 | `--color-bg` | #FDF6EB | fondo crema |
 | `--color-surface` | #FFFFFF | pantallas de los mockups, tarjeta de precios |
 | `--color-surface-2` | #F6ECDF | tarjetas sobre crema |
-| `--color-ink` | #4C102F | texto principal (ciruela) y bandas de contraste |
+| `--color-ink` | #480E32 | texto principal (ciruela) y bandas de contraste |
 | `--color-ink-muted` | #6E5A64 | texto secundario |
 | `--color-cta` | #B5461B | botones primarios con texto blanco (5.45:1) |
 | `--color-accent` | #E2832A | solo decoración, badges y texto grande sobre ciruela |
-| `--color-logo-orange` | #CE5626 | solo gráficos. Nunca texto blanco encima (4.21:1) |
+| `--color-logo-orange` | #D45023 | solo gráficos. Nunca texto blanco encima (4.2:1) |
 | `--color-ok` | #1E7A3C | estado "listo / en vivo", siempre con ícono y texto |
 
 Los nombres de rol de Hallmark (`--color-paper`, `--color-muted`, `--color-focus`…) son alias de estos valores.
@@ -31,7 +31,7 @@ Los nombres de rol de Hallmark (`--color-paper`, `--color-muted`, `--color-focus
 - Íconos: Material Symbols Rounded como SVG inline (subset en `components/Icon.tsx`); la marca de WhatsApp es la única excepción (Simple Icons).
 
 ## Logo
-Raster `public/brand/sirvo-logo.webp` (2000×717, fondo crema). No se redibuja ni se recolorea. Sobre ciruela va encima de una placa crema redondeada.
+Vector en `components/Logo.tsx` con los trazos del SVG oficial (no se redibuja ni se recolorea): `layout="stack"` es el logo completo apilado; `layout="row"` (barras, OG) es la variante plato-con-vapor junto al wordmark. Favicon: `app/icon.svg` (variante) y `app/favicon.ico`. Sobre ciruela va encima de una placa crema redondeada.
 
 ## Motivos
 - La curva del bol como divisor suave entre secciones (`components/BowlCurve.tsx`).

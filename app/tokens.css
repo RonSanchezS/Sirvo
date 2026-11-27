@@ -20,13 +20,13 @@
   --color-bg: #FDF6EB;
   --color-surface: #FFFFFF;
   --color-surface-2: #F6ECDF;
-  --color-ink: #4C102F;
+  --color-ink: #480E32;
   --color-ink-muted: #6E5A64;
   --color-cta: #B5461B;
   --color-cta-hover: #9A3914;
   --color-on-cta: #FFFFFF;
   --color-accent: #E2832A;
-  --color-logo-orange: #CE5626;
+  --color-logo-orange: #D45023;
   --color-ok: #1E7A3C;
   --color-ok-soft: #E2F1E6;
   /* Estados del pedido: naranja acento oscurecido → naranja CTA → verde "listo" (el mismo del KDS y la app
@@ -47,8 +47,8 @@
   --color-ink-2: #6E5A64;
   --color-muted: #6E5A64;
   --color-rule: #E6D5C4;
-  --color-accent-ink: #4C102F;
-  --color-focus: #4C102F;
+  --color-accent-ink: #480E32;
+  --color-focus: #480E32;
   --color-error: #B3261E;
   --color-success: #1E7A3C;
 
@@ -62,7 +62,7 @@
   --radius-chip: 8px;
   --radius-pill: 999px;
   --shadow-card: none;
-  --shadow-mock: 0 24px 48px -28px #4C102F59;
+  --shadow-mock: 0 24px 48px -28px #480E3259;
   --tracking-display: -0.01em;
 }
 :root {

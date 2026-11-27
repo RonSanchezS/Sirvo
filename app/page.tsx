@@ -418,7 +418,7 @@ export default function Home() {
       {/* 12. Footer */}
       <footer id="contacto" className="site-footer">
         <div className="container site-footer__grid">
-          <Logo plate width={140} />
+          <Logo layout="stack" plate width={112} />
           <ul className="site-footer__contact">
             <li>
               <Icon name="whatsapp" size={20} />

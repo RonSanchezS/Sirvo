@@ -1,4 +1,6 @@
-// Los tres hilos de vapor del logo: marcador de "caliente / en vivo". Geometría, no ilustración.
+import { ICON_STEAM } from "./Logo";
+
+// Los tres hilos de vapor del logo: marcador de "caliente / en vivo". Mismos trazos que la variante del logo.
 export function Steam({ className }: { className?: string }) {
   return (
     <svg
@@ -6,14 +8,11 @@ export function Steam({ className }: { className?: string }) {
       focusable="false"
       data-steam
       className={className ? `steam ${className}` : "steam"}
-      viewBox="0 0 48 32"
-      fill="none"
-      strokeWidth="4.5"
-      strokeLinecap="round"
+      viewBox="10 7 42 35"
     >
-      <path d="M10 28c-4-5 4-8 0-13s4-8 0-12" />
-      <path d="M24 26c-4-5 4-8 0-13s4-8 0-11" />
-      <path d="M38 28c-4-5 4-8 0-13s4-8 0-12" />
+      {ICON_STEAM.map((d) => (
+        <path key={d} d={d} />
+      ))}
     </svg>
   );
 }

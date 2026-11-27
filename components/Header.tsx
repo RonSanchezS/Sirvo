@@ -13,7 +13,7 @@ export function Header() {
     <header className="site-header">
       <div className="container site-header__row">
         <a href="#inicio" className="site-header__home" aria-label="Sirvo, ir al inicio">
-          <Logo width={112} eager />
+          <Logo width={128} />
         </a>
         <nav aria-label="Principal" className="site-nav">
           <ul>

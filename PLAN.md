@@ -11,7 +11,7 @@ El pedido de la Mesa 4 ("Pique macho, sin locoto") recorre la página: entra en 
 - `app/tokens.css` (`@theme static`) y `app/base.css` (scaffold de Hallmark).
 - `app/layout.tsx` fuentes (Fredoka 600, Inter 400/600), metadata, `lang="es-BO"`, `<Analytics />`.
 - `app/page.tsx` las 12 secciones (Server Component).
-- `app/opengraph-image.tsx` OG 1200×630; `app/icon.png` (S-bol recortada del raster); `app/robots.ts`; `app/sitemap.ts`.
+- `app/opengraph-image.tsx` OG 1200×630; `app/icon.svg` + `app/favicon.ico` (variante plato con vapor); `app/robots.ts`; `app/sitemap.ts`.
 - `lib/site.ts` variables de entorno, enlaces de WhatsApp/demo con `ref`, warning de build si faltan.
 - `components/Icon.tsx` subset de Material Symbols Rounded como SVG inline (+ marca WhatsApp).
 - `components/Mockups.tsx` menú QR (teléfono), KDS (pantalla horizontal), App Mesero (teléfono), Admin; HTML/CSS, `aria-hidden` con descripción en texto.
