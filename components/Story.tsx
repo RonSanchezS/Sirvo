@@ -56,6 +56,9 @@ export function Story({
               className={i === shown ? "is-on" : undefined}
             />
           ))}
+          <span className="story__count" aria-hidden="true">
+            {active + 1} / {items.length}
+          </span>
         </div>
       </div>
       <ol className="story__list">
