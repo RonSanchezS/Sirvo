@@ -109,11 +109,32 @@ const VUELVEN_PHOTOS: StoryPhoto[] = [
     alt: "Una mujer sonriente paga con tarjeta en el datáfono sobre la mesa mientras el mesero la mira y su pareja se acomoda.",
   },
 ];
-const VUELVEN: { icon: IconName; title: string; photo: number }[] = [
-  { icon: "qr_code_scanner", title: "Piden sin esperar al mesero", photo: 0 },
-  { icon: "receipt_long", title: "Su pedido llega a cocina como lo pidieron", photo: 1 },
-  { icon: "schedule", title: "Ven en su celular cómo va su plato", photo: 2 },
-  { icon: "payments", title: "Pagan como prefieren: efectivo o QR", photo: 3 },
+// photo = índice en VUELVEN_PHOTOS: bienvenida, celular, plato, pago
+const VUELVEN: { icon: IconName; title: string; text: string; photo: number }[] = [
+  {
+    icon: "table_restaurant",
+    title: "Sentirse a gusto desde que llegan",
+    text: "Se sientan, abren el menú desde su celular y empiezan a elegir. La primera conversación de la mesa puede ser sobre qué se les antoja.",
+    photo: 0,
+  },
+  {
+    icon: "menu_book",
+    title: "Pedir a su ritmo",
+    text: "Pueden mirar los platos con calma y, cuando todos se deciden, enviar el pedido directo a cocina. Así nadie tiene que interrumpir la charla para buscar al mesero.",
+    photo: 2,
+  },
+  {
+    icon: "room_service",
+    title: "Sentir que los atienden de verdad",
+    text: "Con el pedido ya en cocina, tu equipo tiene más tiempo para recomendar un plato, responder una pregunta o acercarse a ver cómo va todo.",
+    photo: 1,
+  },
+  {
+    icon: "receipt",
+    title: "Irse con ganas de volver",
+    text: "Después del último bocado, pueden pedir la cuenta desde la mesa. Así, lo último que recuerdan de la visita es lo bien que la pasaron.",
+    photo: 3,
+  },
 ];
 
 const GEAR: { icon: IconName; title: string; text: string }[] = [
@@ -369,7 +390,7 @@ export default function Home() {
               headingId="vuelven-title"
               heading="Diseñado para que tus clientes vuelvan"
               photos={VUELVEN_PHOTOS}
-              items={VUELVEN.map((v) => ({ title: v.title, photo: v.photo, icon: <Icon name={v.icon} size={32} /> }))}
+              items={VUELVEN.map((v) => ({ title: v.title, text: v.text, photo: v.photo, icon: <Icon name={v.icon} size={32} /> }))}
             />
           </div>
         </section>
