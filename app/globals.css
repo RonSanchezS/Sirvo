@@ -494,7 +494,7 @@ html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 0.4; }
 .hook h2 { font-size: var(--text-h1); line-height: 1.08; max-width: 18ch; }
 .hook__lede { max-width: 40ch; color: var(--color-ink-muted); font-size: var(--text-title); }
 .hook__list { display: grid; gap: var(--space-sm); margin: var(--space-xs) 0 0; padding: 0; list-style: none; }
-.hook__list li { padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-title); font-weight: 600; }
+.hook__list li { font-size: var(--text-title); font-weight: 600; }
 .hook__visual { display: grid; justify-items: center; }
 .tent { display: grid; justify-items: center; gap: var(--space-xs); width: min(100%, 300px); padding: var(--space-xl) var(--space-lg); border: 8px solid var(--color-ink); border-radius: var(--radius-mock); background: var(--color-surface); box-shadow: var(--shadow-mock); text-align: center; color: var(--color-ink); }
 .tent .icon { width: 120px; height: 120px; color: var(--color-ink); }
