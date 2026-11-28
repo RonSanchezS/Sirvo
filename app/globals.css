@@ -496,8 +496,29 @@ html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 0.4; }
 .hook__list { display: grid; gap: var(--space-sm); margin: var(--space-xs) 0 0; padding: 0; list-style: none; }
 .hook__list li { font-size: var(--text-title); font-weight: 600; }
 .hook__visual { display: grid; justify-items: center; }
+/* Atril que gira: las dos caras ocupan la misma celda; la de atrás empieza girada 180° */
+.qr-flip { display: grid; justify-items: center; gap: var(--space-sm); }
+.qr-flip__card { display: grid; justify-items: center; align-items: center; width: min(100%, 300px); perspective: 1200px; border-radius: var(--radius-mock); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.qr-flip__card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; }
+.qr-flip__face { grid-area: 1 / 1; display: grid; justify-items: center; backface-visibility: hidden; transition: transform 700ms var(--ease-out); }
+.qr-flip__front { width: 100%; }
+.qr-flip__front .tent { width: 100%; transition: transform var(--dur-long) var(--ease-out); }
+.qr-flip__card:not(.is-flipped):hover .tent { transform: translateY(-4px); }
+.qr-flip__back { width: min(100%, 240px); transform: rotateY(180deg); }
+/* el celular mide su contenido con container-type: necesita un ancho definido, no el de su contenido */
+.qr-flip__back .mk-phone { width: 100%; }
+.qr-flip__card.is-flipped .qr-flip__front { transform: rotateY(-180deg); }
+.qr-flip__card.is-flipped .qr-flip__back { transform: none; }
+.qr-flip__hint { font-size: var(--text-label); color: var(--color-ink-muted); }
+@media (prefers-reduced-motion: reduce) {
+  .qr-flip__face, .qr-flip__front .tent { transition: none; transform: none; }
+  .qr-flip__card .qr-flip__back, .qr-flip__card.is-flipped .qr-flip__front { visibility: hidden; }
+  .qr-flip__card.is-flipped .qr-flip__back { visibility: visible; transform: none; }
+  .qr-flip__card.is-flipped .qr-flip__front { transform: none; }
+}
 .tent { display: grid; justify-items: center; gap: var(--space-xs); width: min(100%, 300px); padding: var(--space-xl) var(--space-lg); border: 8px solid var(--color-ink); border-radius: var(--radius-mock); background: var(--color-surface); box-shadow: var(--shadow-mock); text-align: center; color: var(--color-ink); }
 .tent .icon { width: 120px; height: 120px; color: var(--color-ink); }
+.tent__steam { width: 52px; height: 44px; margin-bottom: var(--space-2xs); }
 .tent__table { font-family: var(--font-display); font-size: var(--text-h2); font-weight: 600; line-height: 1; }
 .tent__cta { font-family: var(--font-display); font-size: var(--text-title); font-weight: 600; color: var(--color-cta); }
 .tent__nfc { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-label); color: var(--color-ink-muted); }
@@ -587,10 +608,12 @@ html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 0.4; }
   from { transform: scale(0); }
   70% { transform: scale(1.2); }
 }
-/* Tablet y móvil: los estados se apilan y la línea baja de uno a otro, alineada con los íconos */
+/* Tablet y móvil: columna centrada de píldoras iguales; la línea baja por el centro de una a otra */
 @media (max-width: 60rem) {
-  .states__list { --line-dir: to bottom; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); justify-items: start; }
-  .states__list li:not(:last-child)::after { left: calc(var(--space-md) + 11px); top: 100%; width: 3px; height: var(--space-sm); margin-top: 0; transform-origin: 50% 0; }
+  .states { justify-items: center; text-align: center; }
+  .states__list { --line-dir: to bottom; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); justify-items: stretch; width: min(100%, 320px); }
+  .states__list li { justify-content: center; }
+  .states__list li:not(:last-child)::after { left: 50%; top: 100%; width: 3px; height: var(--space-md); margin: 0 0 0 -1.5px; transform-origin: 50% 0; }
   .states.is-armed:not(.is-playing) .states__list li::after { transform: scaleY(0); }
   .states.is-playing .states__list li::after { animation-name: state-line-y; }
 }
@@ -678,7 +701,7 @@ html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 0.4; }
 .gear-ticket__list.is-armed:not(.is-playing) .gear-ticket__check { background: transparent; box-shadow: inset 0 0 0 2px var(--color-rule); }
 .gear-ticket__list.is-armed:not(.is-playing) .gear-ticket__check::after { transform: rotate(45deg) scale(0); }
 .gear-ticket__list.is-playing .gear-ticket__check,
-.gear-ticket__list.is-playing .gear-ticket__check::after { transition: background-color var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i) * 250ms); }
+.gear-ticket__list.is-playing .gear-ticket__check::after { transition: background-color var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i) * 500ms); }
 .gear-ticket__line:nth-child(2) { --i: 1; }
 .gear-ticket__line:nth-child(3) { --i: 2; }
 .gear-ticket__line:nth-child(4) { --i: 3; }

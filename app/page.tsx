@@ -18,6 +18,7 @@ import { Icon, IconSprite, type IconName } from "@/components/Icon";
 import { Story, type StoryItem, type StoryPhoto } from "@/components/Story";
 import { BowlCurve } from "@/components/BowlCurve";
 import { Steam } from "@/components/Steam";
+import { QrFlip } from "@/components/QrFlip";
 import Image from "next/image";
 import Link from "next/link";
 import { Logo, LogoMark } from "@/components/Logo";
@@ -241,20 +242,24 @@ export default function Home() {
                 <li>Si quiere algo más, lo pide desde su celular.</li>
               </ul>
             </div>
-            <Shot
-              className="hook__visual"
-              desc="Atril de mesa de un restaurante de demostración: Mesa 4, con un código QR y la indicación Escanea y pide, o acerca tu celular al símbolo NFC."
-            >
-              <div className="tent">
-                <p className="tent__table">Mesa 4</p>
-                <Icon name="qr_code_scanner" size={120} />
-                <p className="tent__cta">Escanea y pide</p>
-                <p className="tent__nfc">
-                  <Icon name="nfc" size={20} />
-                  o acerca tu celular
-                </p>
-              </div>
-            </Shot>
+            <div className="hook__visual">
+              {/* Al tocar el atril gira y muestra el Menú QR que ve el cliente (el mismo de "Un sistema, cuatro pantallas") */}
+              <QrFlip
+                front={
+                  <div className="tent">
+                    <Steam className="tent__steam" />
+                    <p className="tent__table">Mesa 4</p>
+                    <Icon name="qr_code_scanner" size={120} />
+                    <p className="tent__cta">Escanea y pide</p>
+                    <p className="tent__nfc">
+                      <Icon name="nfc" size={20} />
+                      o acerca tu celular
+                    </p>
+                  </div>
+                }
+                back={<MenuQrScreen />}
+              />
+            </div>
           </div>
         </section>
 
@@ -321,7 +326,7 @@ export default function Home() {
               </li>
             </ol>
             <div className="states" data-complete>
-              <p className="states__lead">Tu cliente ve el estado de su pedido en su celular.</p>
+              <p className="states__lead">Tu cliente ve el estado del pedido en su celular.</p>
               <ol className="states__list">
                 {STATES.map((s, i) => (
                   <li key={s.label} style={{ "--i": i } as React.CSSProperties}>
