@@ -200,7 +200,7 @@ export default function Home() {
               <h2 id="hook-title">Que nadie levante la mano para pedir.</h2>
               <p className="hook__lede">Cada mesa tiene su QR. Tu cliente pide cuando tiene hambre, no cuando alguien lo ve.</p>
               <ul className="hook__list">
-                <li>Se sienta, escanea y pide.</li>
+                <li>El cliente se sienta, escanea y pide.</li>
                 <li>No espera a que pase el mesero.</li>
                 <li>Si quiere algo más, lo pide desde su celular.</li>
               </ul>
@@ -332,7 +332,7 @@ export default function Home() {
             </ul>
             <div className="promo">
               <div className="promo__text">
-                <h3>Promociones que se aplican solas</h3>
+                <h3>Tú decides cuándo empieza y termina cada promo a tan solo un click</h3>
                 <p>2×1, descuentos, combos y happy hour.</p>
               </div>
               <Shot className="promo__visual" desc="Cuenta de ejemplo: 2 Mocochinchi por Bs 16 con la promoción 2×1 aplicada, total Bs 8.">
