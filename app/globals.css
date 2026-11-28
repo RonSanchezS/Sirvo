@@ -712,6 +712,16 @@ html.js .story__item:not(.is-active) :is(h3, p, .icon) { opacity: 0.4; }
 .site-footer__grid { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: var(--space-xl); align-items: start; }
 .site-footer ul { display: grid; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
 .site-footer li { display: flex; align-items: center; gap: var(--space-xs); }
+.site-footer__note { font-size: 0.875rem; opacity: 0.8; }
+/* Página legal (/privacidad): una columna de lectura */
+.legal { max-width: 72ch; padding-block: var(--space-xl) var(--space-3xl); }
+.legal__home { display: inline-flex; margin-bottom: var(--space-xl); }
+.legal h1 { font-size: var(--text-h1); line-height: 1.08; }
+.legal__updated { margin-top: var(--space-xs); color: var(--color-ink-muted); }
+.legal h2 { margin-top: var(--space-xl); font-size: var(--text-h2); }
+.legal p, .legal ul { margin-top: var(--space-sm); line-height: 1.6; }
+.legal ul { display: grid; gap: var(--space-sm); padding-left: 1.2em; }
+.legal__back { margin-top: var(--space-xl); }
 .logo-plate { display: inline-flex; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); background: var(--color-bg); }
 .logo-plate svg { width: 112px; height: auto; }
 

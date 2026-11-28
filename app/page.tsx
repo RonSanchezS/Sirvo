@@ -19,6 +19,7 @@ import { Story, type StoryItem, type StoryPhoto } from "@/components/Story";
 import { BowlCurve } from "@/components/BowlCurve";
 import { Steam } from "@/components/Steam";
 import Image from "next/image";
+import Link from "next/link";
 import { Logo, LogoMark } from "@/components/Logo";
 import { EMAIL, INSTAGRAM_URL, whatsappDisplay } from "@/lib/site";
 
@@ -79,7 +80,7 @@ const SCREENS: Screen[] = [
     id: "cocina",
     label: "Cocina",
     bullets: [
-      "Los pedidos llegan al instante.",
+      "Los pedidos llegan en segundos.",
       "Columnas Nuevos, En preparación y Listos, con temporizador.",
       "Las alergias se ven resaltadas.",
     ],
@@ -149,7 +150,7 @@ const GEAR: { icon: IconName; title: string; text: string; badge?: string }[] = 
 const FAQ = [
   {
     q: "¿Cuánto cuesta?",
-    a: "Te cotizamos según la cantidad de mesas de tu restaurante. Escríbenos por WhatsApp y cuéntanos cuántas mesas tienes.",
+    a: "Depende de lo que necesite tu restaurante. Escríbenos por WhatsApp y te enviamos una cotización.",
   },
   {
     q: "Mis meseros no saben de tecnología",
@@ -206,7 +207,7 @@ export default function Home() {
         <section id="inicio" className="hero" aria-labelledby="hero-title">
           <div className="container hero__grid">
             <div className="hero__text">
-              <h1 id="hero-title">Tus clientes piden desde la mesa. La cocina lo recibe al instante.</h1>
+              <h1 id="hero-title">Tus clientes piden desde la mesa. La cocina lo recibe en segundos.</h1>
               <p className="hero__lede">
                 Menú QR para restaurantes en Bolivia. Tu cliente pide desde su celular, la cocina lo ve en pantalla y el
                 mesero se dedica a atender y cobrar.
@@ -294,7 +295,7 @@ export default function Home() {
                   </div>
                 </Shot>
                 <div className="how__text">
-                  <h3>Llega al instante a Cocina</h3>
+                  <h3>Llega en segundos a Cocina</h3>
                   <p>La comanda entra a la pantalla con la alergia resaltada.</p>
                   <p className="how__who">
                     <Icon name="skillet" size={20} />
@@ -349,9 +350,9 @@ export default function Home() {
               <div className="tilt benefits__photo">
                 <Image
                   src="/photos/beneficios-cocina.webp"
-                  alt="Una cocinera termina un plato mientras, en la pared, la pantalla de Sirvo muestra los pedidos de cada mesa con su estado: en preparación o pendiente."
-                  width={823}
-                  height={364}
+                  alt="Una cocinera termina un plato mientras, a su lado, la pantalla de cocina de Sirvo muestra las comandas en tres columnas: nuevos, en preparación y listos para entregar."
+                  width={1888}
+                  height={833}
                   sizes="(min-width: 60rem) 55vw, 100vw"
                 />
               </div>
@@ -559,12 +560,15 @@ export default function Home() {
             <li>La Paz</li>
           </ul>
           <ul className="site-footer__legal">
-            <li>Política de privacidad [ENLACE POR CONFIRMAR]</li>
+            <li>
+              <Link href="/privacidad">Política de privacidad</Link>
+            </li>
             <li>
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
                 Instagram: @sirvo.bo
               </a>
             </li>
+            <li className="site-footer__note">Imágenes ilustrativas.</li>
           </ul>
         </div>
       </footer>

@@ -29,11 +29,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="es-BO" className={`${fredoka.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         {/* Marca que hay JavaScript antes de pintar: la barra móvil solo se oculta si el script puede mostrarla. */}
-        {/* La intro se ve una vez por sesión y no en enlaces con ancla (#preguntas...); se decide antes de pintar para que no parpadee. */}
+        {/* La intro se ve una vez por sesión, solo en la portada y no en enlaces con ancla (#preguntas...); se decide antes de pintar para que no parpadee. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'var d=document.documentElement;d.classList.add("js");try{if(sessionStorage.getItem("sirvo-intro")||location.hash)d.classList.add("no-intro");else sessionStorage.setItem("sirvo-intro","1")}catch(e){}',
+              'var d=document.documentElement;d.classList.add("js");try{if(sessionStorage.getItem("sirvo-intro")||location.hash||location.pathname!=="/")d.classList.add("no-intro");else sessionStorage.setItem("sirvo-intro","1")}catch(e){}',
           }}
         />
       </head>

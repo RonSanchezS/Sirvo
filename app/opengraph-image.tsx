@@ -24,7 +24,7 @@ export default function Image() {
       >
         <Logo width={420} />
         <div style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.1, maxWidth: 960 }}>
-          Tus clientes piden desde la mesa. La cocina lo recibe al instante.
+          Tus clientes piden desde la mesa. La cocina lo recibe en segundos.
         </div>
         <div style={{ fontSize: 30, color: BRAND.inkMuted }}>Menú QR para restaurantes en Bolivia</div>
       </div>
