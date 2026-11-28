@@ -16,7 +16,8 @@ if (!warned.__sirvoWarned) {
 
 export const WHATSAPP_PLACEHOLDER = "[WHATSAPP POR CONFIRMAR]";
 export const DEMO_PLACEHOLDER = "[DEMO POR CONFIRMAR]";
-export const EMAIL_PLACEHOLDER = "[EMAIL POR CONFIRMAR]";
+export const EMAIL = "Sirvo.bo@gmail.com";
+export const INSTAGRAM_URL = "https://www.instagram.com/sirvo.bo/";
 export const hasWhatsapp = Boolean(WHATSAPP);
 export const hasDemo = Boolean(DEMO);
 

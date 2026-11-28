@@ -20,7 +20,7 @@ import { BowlCurve } from "@/components/BowlCurve";
 import { Steam } from "@/components/Steam";
 import Image from "next/image";
 import { Logo, LogoMark } from "@/components/Logo";
-import { EMAIL_PLACEHOLDER, whatsappDisplay } from "@/lib/site";
+import { EMAIL, INSTAGRAM_URL, whatsappDisplay } from "@/lib/site";
 
 // Tres momentos de una mesa que espera: se sientan, pasan los minutos, terminan y no llega la cuenta.
 const PROBLEM_PHOTOS: StoryPhoto[] = [
@@ -147,15 +147,50 @@ const GEAR: { icon: IconName; title: string; text: string; badge?: string }[] = 
 ];
 
 const FAQ = [
-  { q: "¿Cuánto cuesta?", a: "[POR CONFIRMAR]" },
+  {
+    q: "¿Cuánto cuesta?",
+    a: "Te cotizamos según la cantidad de mesas de tu restaurante. Escríbenos por WhatsApp y cuéntanos cuántas mesas tienes.",
+  },
   {
     q: "Mis meseros no saben de tecnología",
-    a: "Si usan WhatsApp, pueden usar Sirvo. Ven un mapa de mesas con colores y avisos, y el pedido lo hace el cliente.",
+    a: "Si usan WhatsApp, pueden usar Sirvo. Desde su celular ven el mapa de mesas y reciben un aviso cuando un pedido está listo para entregar.",
   },
-  { q: "¿Y si se cae el internet?", a: "[POR CONFIRMAR]" },
-  { q: "¿Necesito comprar equipos?", a: "[POR CONFIRMAR]" },
-  { q: "¿Y la facturación?", a: "[POR CONFIRMAR]" },
-  { q: "¿Funciona con varias sucursales?", a: "[POR CONFIRMAR]" },
+  {
+    q: "¿Y si se cae el internet?",
+    a: "Sirvo necesita internet para enviar pedidos a cocina y sincronizar los avisos. Si se corta la conexión, tu equipo puede seguir tomando pedidos manualmente hasta que vuelva.",
+  },
+  {
+    q: "¿Necesito comprar equipos?",
+    a: "Puedes usar los celulares de tus meseros y una tablet, computadora o TV compatible para mostrar los pedidos en cocina. También necesitas internet y códigos QR o etiquetas NFC para las mesas.",
+  },
+  {
+    q: "¿Y la facturación?",
+    a: "Si el cliente necesita factura, puede dejar su NIT en el pedido. Así tu equipo tiene el dato a mano al momento de facturar.",
+  },
+  {
+    q: "¿Funciona con varias sucursales?",
+    a: "Si tienes más de un local, escríbenos con la cantidad de sucursales y mesas. Así podemos revisar cómo implementar Sirvo en cada una.",
+  },
+  {
+    q: "¿Mis clientes tienen que descargar una app?",
+    a: "No. Escanean el QR de la mesa y abren el menú desde el navegador de su celular.",
+  },
+  {
+    q: "¿Qué pasa si un cliente prefiere pedirle al mesero?",
+    a: "Puede pedirle al mesero como siempre. El mesero registra el pedido desde su celular y lo envía a cocina.",
+  },
+  {
+    q: "¿Puedo cambiar precios o quitar una promoción al instante?",
+    a: "Sí. Desde tu panel puedes editar precios y activar o desactivar descuentos, combos y otras promociones cuando lo necesites.",
+  },
+  {
+    q: "¿Cómo pagan mis clientes?",
+    a: "Pueden pagar en efectivo o por QR. Tu mesero gestiona el cobro desde su celular.",
+  },
+  {
+    q: "¿Puedo ver una demo con el menú de mi restaurante?",
+    a: "Sí. Escríbenos por WhatsApp para coordinar una demo y ver cómo se vería tu menú en Sirvo y cómo llegaría un pedido a cocina.",
+  },
 ];
 
 export default function Home() {
@@ -515,7 +550,7 @@ export default function Home() {
             </li>
             <li>
               <Icon name="mail" size={20} />
-              {EMAIL_PLACEHOLDER}
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </li>
           </ul>
           <ul className="site-footer__cities" aria-label="Ciudades">
@@ -525,7 +560,11 @@ export default function Home() {
           </ul>
           <ul className="site-footer__legal">
             <li>Política de privacidad [ENLACE POR CONFIRMAR]</li>
-            <li>Redes sociales [POR CONFIRMAR]</li>
+            <li>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+                Instagram: @sirvo.bo
+              </a>
+            </li>
           </ul>
         </div>
       </footer>
