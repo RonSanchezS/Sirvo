@@ -1,6 +1,7 @@
 // Enlaces y variables públicas. Todo se resuelve en build (página estática).
 
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || "";
+// Número de Sirvo (Bolivia, +591); la variable de entorno puede reemplazarlo.
+const WHATSAPP = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "59163373904").replace(/\D/g, "");
 const DEMO = process.env.NEXT_PUBLIC_DEMO_URL || "";
 
 export const SITE_URL =
@@ -35,5 +36,6 @@ export function demoHref(): string {
 }
 
 export function whatsappDisplay(): string {
-  return WHATSAPP ? `+${WHATSAPP}` : WHATSAPP_PLACEHOLDER;
+  // +591 63373904: código de país separado del número local
+  return WHATSAPP ? `+${WHATSAPP.slice(0, 3)} ${WHATSAPP.slice(3)}` : WHATSAPP_PLACEHOLDER;
 }

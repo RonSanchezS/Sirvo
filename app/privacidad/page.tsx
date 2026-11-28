@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { EMAIL, INSTAGRAM_URL } from "@/lib/site";
+import { EMAIL, INSTAGRAM_URL, whatsappDisplay } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Política de privacidad | Sirvo",
@@ -21,9 +21,9 @@ export default function Privacidad() {
 
       <h2>Quiénes somos</h2>
       <p>
-        Sirvo es un sistema de menú QR y pedidos a cocina para restaurantes en Bolivia. Esta política explica qué datos
-        recoge este sitio web y qué hacemos con ellos. Para cualquier consulta sobre tus datos, escríbenos a{" "}
-        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+        Sirvo es un sistema de menú QR y pedidos a cocina para restaurantes, con base en Santa Cruz de la Sierra,
+        Bolivia. Esta política explica qué datos recoge este sitio web y qué hacemos con ellos. Para cualquier consulta
+        sobre tus datos, escríbenos a <a href={`mailto:${EMAIL}`}>{EMAIL}</a> o por WhatsApp al {whatsappDisplay()}.
       </p>
 
       <h2>Qué datos recoge este sitio</h2>
