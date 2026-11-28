@@ -249,7 +249,9 @@ export default function Home() {
                   <div className="tent">
                     <Steam className="tent__steam" />
                     <p className="tent__table">Mesa 4</p>
-                    <Icon name="qr_code_scanner" size={120} />
+                    <span className="tent__qr">
+                      <Icon name="qr_code_scanner" size={120} />
+                    </span>
                     <p className="tent__cta">Escanea y pide</p>
                     <p className="tent__nfc">
                       <Icon name="nfc" size={20} />
